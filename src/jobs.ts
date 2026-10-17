@@ -1,5 +1,5 @@
 import type { Orch8Client } from "./client.js";
-import type { Page } from "./types.js";
+import type { Page, Priority } from "./types.js";
 
 /** Lifecycle states reported by the engine's background-jobs API. */
 export type JobStatus =
@@ -27,7 +27,7 @@ export interface JobRetryPolicy {
 export interface EnqueueJobOptions {
   /** Worker queue the job's task is routed to. */
   queue?: string;
-  priority?: number;
+  priority?: Priority | number;
   retry?: JobRetryPolicy;
   /** Run no earlier than `delay_ms` from now. Mutually exclusive with `runAt`. */
   delayMs?: number;
@@ -46,7 +46,7 @@ export interface EnqueueJobRequest<P = unknown> {
   handler: string;
   payload: P;
   queue?: string;
-  priority?: number;
+  priority?: Priority | number;
   retry?: JobRetryPolicy;
   delay_ms?: number;
   run_at?: string;

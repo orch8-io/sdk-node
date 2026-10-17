@@ -89,6 +89,20 @@ export interface CreateSequenceResponse {
   warnings?: string[];
 }
 
+/**
+ * Instance priority. The engine serializes the PascalCase name (`"Normal"`)
+ * and accepts names case-insensitively or the integers `0..=3` on input. The
+ * `string & {}` arm keeps the union open so a future level does not break
+ * consumers.
+ */
+export type Priority = "Low" | "Normal" | "High" | "Critical" | (string & {});
+
+/** Body of `POST /instances`: the engine returns only the id (and `deduplicated` on a replay). */
+export interface CreateInstanceResponse {
+  id: string;
+  deduplicated?: boolean;
+}
+
 export interface TaskInstance {
   id: string;
   sequence_id: string;
@@ -96,7 +110,7 @@ export interface TaskInstance {
   namespace: string;
   state: string;
   next_fire_at: string | null;
-  priority: number;
+  priority: Priority;
   timezone: string;
   metadata: Record<string, unknown>;
   context: ExecutionContext;
@@ -648,7 +662,7 @@ export interface CreateInstanceRequest {
   tenant_id?: string;
   namespace?: string;
   state?: string;
-  priority?: number;
+  priority?: Priority | number;
   timezone?: string;
   metadata?: unknown;
   context?: Record<string, unknown>;

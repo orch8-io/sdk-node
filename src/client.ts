@@ -9,6 +9,7 @@ import type {
   InstanceStreamEvent,
   SequenceDefinition,
   CreateSequenceResponse,
+  CreateInstanceResponse,
   TaskInstance,
   StepOutput,
   ExecutionNode,
@@ -360,8 +361,8 @@ export class Orch8Client {
 
   async createInstance(
     body: CreateInstanceRequest | Record<string, unknown>,
-  ): Promise<TaskInstance> {
-    return this.post<TaskInstance>("/instances", this.prepareInstance(body));
+  ): Promise<CreateInstanceResponse> {
+    return this.post<CreateInstanceResponse>("/instances", this.prepareInstance(body));
   }
 
   async batchCreateInstances(
