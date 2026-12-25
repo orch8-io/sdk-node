@@ -9,6 +9,19 @@ import {
 import { workflow } from "../builder.js";
 
 describe("FakeOrch8Server", () => {
+  it("filters worker tasks before paging", async () => {
+    const engine = new FakeOrch8Server();
+    const first = engine.enqueueTask({ handler_name: "mail" });
+    const second = engine.enqueueTask({ handler_name: "mail" });
+    engine.enqueueTask({ handler_name: "other" });
+    const client = engine.client();
+    const query = { handler_name: "mail", limit: "1" };
+    expect(await client.requestPage("/workers/tasks", query)).toMatchObject({
+      items: [{ id: second.id }], has_more: true,
+    });
+    expect(await client.listWorkerTasks({ ...query, offset: "1" })).toMatchObject([{ id: first.id }]);
+  });
+
   it("runs jobs through handlers and skips virtual time over delays", async () => {
     const engine = new FakeOrch8Server();
     const client = engine.client();

@@ -10,6 +10,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "accept_federation_envelope",
+    "method": "POST",
+    "path": "/continuity/federation/acceptances",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "accept_handoff",
     "method": "POST",
     "path": "/continuity/handoffs/{id}/accept",
@@ -50,9 +58,25 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "api_key_inventory_page",
+    "method": "GET",
+    "path": "/api-keys/inventory/page",
+    "tags": [
+      "api_keys"
+    ]
+  },
+  {
     "operationId": "append_evaluation",
     "method": "POST",
     "path": "/continuity/executions/{id}/evaluations",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "append_exact_provenance_boundary",
+    "method": "POST",
+    "path": "/continuity/executions/{id}/provenance/boundary",
     "tags": [
       "continuity"
     ]
@@ -130,11 +154,35 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "capabilities",
+    "method": "GET",
+    "path": "/migrations/capabilities",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
     "operationId": "certify",
     "method": "POST",
     "path": "/continuity/conformance/certificates",
     "tags": [
       "continuity-product"
+    ]
+  },
+  {
+    "operationId": "change_budget",
+    "method": "POST",
+    "path": "/rate-budgets/{key}/change",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
+    "operationId": "change_version_rollout",
+    "method": "POST",
+    "path": "/workers/version-rollouts/{tenant_id}/{handler_name}",
+    "tags": [
+      "workers"
     ]
   },
   {
@@ -170,6 +218,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "collect_unused_modules",
+    "method": "POST",
+    "path": "/plugins/modules/gc",
+    "tags": [
+      "plugins"
+    ]
+  },
+  {
     "operationId": "compare_runs",
     "method": "GET",
     "path": "/instances/{id}/compare/{other}",
@@ -199,6 +255,14 @@ export const ORCH8_ROUTES = [
     "path": "/sequences/{id}/dataflow",
     "tags": [
       "sequences"
+    ]
+  },
+  {
+    "operationId": "complete",
+    "method": "POST",
+    "path": "/workers/callbacks/complete",
+    "tags": [
+      "workers"
     ]
   },
   {
@@ -242,6 +306,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "create_browser_session",
+    "method": "POST",
+    "path": "/runtimes/browser-sessions",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
     "operationId": "create_budget",
     "method": "POST",
     "path": "/budgets",
@@ -263,6 +335,14 @@ export const ORCH8_ROUTES = [
     "path": "/cron",
     "tags": [
       "cron"
+    ]
+  },
+  {
+    "operationId": "create_device_session",
+    "method": "POST",
+    "path": "/runtimes/device-sessions",
+    "tags": [
+      "workers"
     ]
   },
   {
@@ -306,6 +386,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "create_peer",
+    "method": "POST",
+    "path": "/federation/peers",
+    "tags": [
+      "federation"
+    ]
+  },
+  {
     "operationId": "create_pool",
     "method": "POST",
     "path": "/pools",
@@ -330,19 +418,19 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
-    "operationId": "create_rule",
+    "operationId": "create_routing_rule",
     "method": "POST",
-    "path": "/alerts/rules",
+    "path": "/routing-rules",
     "tags": [
-      "alerts"
+      "routing"
     ]
   },
   {
     "operationId": "create_rule",
     "method": "POST",
-    "path": "/routing-rules",
+    "path": "/alerts/rules",
     "tags": [
-      "routing"
+      "alerts"
     ]
   },
   {
@@ -386,6 +474,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "credential_inventory_page",
+    "method": "GET",
+    "path": "/credentials/inventory/page",
+    "tags": [
+      "credentials"
+    ]
+  },
+  {
     "operationId": "debug_template_endpoint",
     "method": "POST",
     "path": "/debug/template",
@@ -426,6 +522,22 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "delete_guarded_dispatch",
+    "method": "POST",
+    "path": "/queues/dispatch/remove-reviewed",
+    "tags": [
+      "routing"
+    ]
+  },
+  {
+    "operationId": "delete_peer",
+    "method": "DELETE",
+    "path": "/federation/peers/{peer_id}",
+    "tags": [
+      "federation"
+    ]
+  },
+  {
     "operationId": "delete_pool",
     "method": "DELETE",
     "path": "/pools/{id}",
@@ -442,6 +554,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "delete_rate_budget",
+    "method": "DELETE",
+    "path": "/rate-budgets/{key}",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
     "operationId": "delete_resource",
     "method": "DELETE",
     "path": "/pools/{pool_id}/resources/{resource_id}",
@@ -450,19 +570,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
-    "operationId": "delete_rule",
+    "operationId": "delete_reviewed_cron",
     "method": "DELETE",
-    "path": "/alerts/rules/{id}",
+    "path": "/cron/{id}/reviewed",
     "tags": [
-      "alerts"
+      "cron"
+    ]
+  },
+  {
+    "operationId": "delete_routing_rule",
+    "method": "DELETE",
+    "path": "/routing-rules/{id}",
+    "tags": [
+      "routing"
     ]
   },
   {
     "operationId": "delete_rule",
     "method": "DELETE",
-    "path": "/routing-rules/{id}",
+    "path": "/alerts/rules/{id}",
     "tags": [
-      "routing"
+      "alerts"
     ]
   },
   {
@@ -514,11 +642,75 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "discard_still_parked",
+    "method": "DELETE",
+    "path": "/webhooks/outbox/{id}/parked",
+    "tags": [
+      "webhooks"
+    ]
+  },
+  {
     "operationId": "drain_node",
     "method": "POST",
     "path": "/cluster/nodes/{id}/drain",
     "tags": [
       "crate::cluster"
+    ]
+  },
+  {
+    "operationId": "embed_get_run",
+    "method": "GET",
+    "path": "/embed/runs/{id}",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_get_sequence",
+    "method": "GET",
+    "path": "/embed/sequences/{name}",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_get_theme",
+    "method": "GET",
+    "path": "/embed/theme",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_issue_token",
+    "method": "POST",
+    "path": "/embed/tokens",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_list_approvals",
+    "method": "GET",
+    "path": "/embed/approvals",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_list_runs",
+    "method": "GET",
+    "path": "/embed/runs",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_list_sequences",
+    "method": "GET",
+    "path": "/embed/sequences",
+    "tags": [
+      "embed"
     ]
   },
   {
@@ -535,6 +727,46 @@ export const ORCH8_ROUTES = [
     "path": "/public/progress/{token}/embed",
     "tags": [
       "public"
+    ]
+  },
+  {
+    "operationId": "embed_put_sequence",
+    "method": "PUT",
+    "path": "/embed/sequences/{name}",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_put_theme",
+    "method": "PUT",
+    "path": "/embed/theme",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_resolve_approval",
+    "method": "POST",
+    "path": "/embed/approvals/{id}",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_revoke_token",
+    "method": "POST",
+    "path": "/embed/tokens/{jti}/revoke",
+    "tags": [
+      "embed"
+    ]
+  },
+  {
+    "operationId": "embed_start_run",
+    "method": "POST",
+    "path": "/embed/runs",
+    "tags": [
+      "embed"
     ]
   },
   {
@@ -594,11 +826,43 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "export_exact_receipt",
+    "method": "GET",
+    "path": "/instances/{id}/receipts/{receipt_id}/export",
+    "tags": [
+      "receipts"
+    ]
+  },
+  {
     "operationId": "export_handoff",
     "method": "POST",
     "path": "/continuity/handoffs/{id}/export",
     "tags": [
       "continuity"
+    ]
+  },
+  {
+    "operationId": "export_instance_receipts",
+    "method": "GET",
+    "path": "/instances/{id}/receipts/export",
+    "tags": [
+      "receipts"
+    ]
+  },
+  {
+    "operationId": "export_replay_fixture",
+    "method": "POST",
+    "path": "/releases/{id}/divergences/{instance_id}/fixture",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "export_window_receipts",
+    "method": "GET",
+    "path": "/receipts/export",
+    "tags": [
+      "receipts"
     ]
   },
   {
@@ -658,6 +922,22 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_active_compensation_run",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/compensations/active",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "get_api_key_metadata",
+    "method": "GET",
+    "path": "/api-keys/{id}",
+    "tags": [
+      "api_keys"
+    ]
+  },
+  {
     "operationId": "get_artifact_bytes",
     "method": "GET",
     "path": "/artifacts/{key}",
@@ -671,6 +951,38 @@ export const ORCH8_ROUTES = [
     "path": "/tenants/{tenant_id}/circuit-breakers/{handler}",
     "tags": [
       "crate::circuit_breakers"
+    ]
+  },
+  {
+    "operationId": "get_breaker_by_handler",
+    "method": "GET",
+    "path": "/tenants/{tenant_id}/circuit-breaker-lookup",
+    "tags": [
+      "crate::circuit_breakers"
+    ]
+  },
+  {
+    "operationId": "get_budget",
+    "method": "GET",
+    "path": "/rate-budgets/{key}",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
+    "operationId": "get_call",
+    "method": "GET",
+    "path": "/federation/calls/{call_id}",
+    "tags": [
+      "federation"
+    ]
+  },
+  {
+    "operationId": "get_checkpoint",
+    "method": "GET",
+    "path": "/instances/{id}/checkpoints/{checkpoint_id}",
+    "tags": [
+      "instances"
     ]
   },
   {
@@ -695,6 +1007,14 @@ export const ORCH8_ROUTES = [
     "path": "/cron/{id}",
     "tags": [
       "cron"
+    ]
+  },
+  {
+    "operationId": "get_delegation",
+    "method": "GET",
+    "path": "/continuity/delegations/{id}",
+    "tags": [
+      "continuity"
     ]
   },
   {
@@ -730,6 +1050,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_execution_effect",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/effects/{effect_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "get_execution_tree",
     "method": "GET",
     "path": "/instances/{id}/tree",
@@ -751,6 +1079,14 @@ export const ORCH8_ROUTES = [
     "path": "/continuity/handoffs/{id}",
     "tags": [
       "continuity"
+    ]
+  },
+  {
+    "operationId": "get_identity",
+    "method": "GET",
+    "path": "/federation/identity",
+    "tags": [
+      "federation"
     ]
   },
   {
@@ -778,6 +1114,22 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_invariant_result",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/invariants/results/{result_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "get_invariant_rule",
+    "method": "GET",
+    "path": "/continuity/invariants/{rule_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "get_job",
     "method": "GET",
     "path": "/jobs/{id}",
@@ -794,6 +1146,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_license",
+    "method": "GET",
+    "path": "/license",
+    "tags": [
+      "license"
+    ]
+  },
+  {
     "operationId": "get_live_migration",
     "method": "GET",
     "path": "/continuity/migrations/{id}",
@@ -807,6 +1167,38 @@ export const ORCH8_ROUTES = [
     "path": "/instances/{id}/outputs",
     "tags": [
       "instances"
+    ]
+  },
+  {
+    "operationId": "get_parked_webhook",
+    "method": "GET",
+    "path": "/webhooks/outbox/{id}",
+    "tags": [
+      "webhooks"
+    ]
+  },
+  {
+    "operationId": "get_peer",
+    "method": "GET",
+    "path": "/federation/peers/{peer_id}",
+    "tags": [
+      "federation"
+    ]
+  },
+  {
+    "operationId": "get_plan",
+    "method": "GET",
+    "path": "/placement/plan/{id}",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
+    "operationId": "get_policies",
+    "method": "GET",
+    "path": "/placement/policies",
+    "tags": [
+      "placement"
     ]
   },
   {
@@ -834,11 +1226,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_provenance_entry",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/provenance/entries/{entry_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "get_release",
     "method": "GET",
     "path": "/releases/{id}",
     "tags": [
       "releases"
+    ]
+  },
+  {
+    "operationId": "get_routing_rule",
+    "method": "GET",
+    "path": "/routing-rules/{id}",
+    "tags": [
+      "routing"
     ]
   },
   {
@@ -850,11 +1258,11 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
-    "operationId": "get_rule",
+    "operationId": "get_runtime_timeline",
     "method": "GET",
-    "path": "/routing-rules/{id}",
+    "path": "/instances/{id}/runtime-timeline",
     "tags": [
-      "routing"
+      "instances"
     ]
   },
   {
@@ -890,6 +1298,22 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "get_sub_tenant_limits",
+    "method": "GET",
+    "path": "/sub-tenants/{sub}/limits",
+    "tags": [
+      "sub-tenants"
+    ]
+  },
+  {
+    "operationId": "get_sub_tenant_usage",
+    "method": "GET",
+    "path": "/usage/sub-tenants",
+    "tags": [
+      "sub-tenants"
+    ]
+  },
+  {
     "operationId": "get_timeline",
     "method": "GET",
     "path": "/instances/{id}/timeline",
@@ -922,6 +1346,38 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "guarded_evaluate_release",
+    "method": "POST",
+    "path": "/releases/{id}/evaluate/guarded",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "guarded_release_target",
+    "method": "PUT",
+    "path": "/releases/{id}/target/guarded",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "guarded_rollout",
+    "method": "POST",
+    "path": "/releases/{id}/rollout",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "guarded_validate_release",
+    "method": "POST",
+    "path": "/releases/{id}/validate/guarded",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
     "operationId": "handoff_preview",
     "method": "POST",
     "path": "/continuity/executions/{id}/handoff-preview",
@@ -938,11 +1394,43 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "import",
+    "method": "POST",
+    "path": "/migrations/import/v1",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
     "operationId": "import_capsule",
     "method": "POST",
     "path": "/continuity/capsules/import",
     "tags": [
       "continuity"
+    ]
+  },
+  {
+    "operationId": "import_cron_schedule",
+    "method": "POST",
+    "path": "/migrations/cron/v1",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
+    "operationId": "import_terminal_history",
+    "method": "POST",
+    "path": "/migrations/history/v1",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
+    "operationId": "inbound",
+    "method": "POST",
+    "path": "/federation/inbound",
+    "tags": [
+      "federation"
     ]
   },
   {
@@ -978,11 +1466,35 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "inspect_attention_task",
+    "method": "GET",
+    "path": "/continuity/attention/{id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "inspect_device_capsule_attachment",
+    "method": "GET",
+    "path": "/continuity/handoffs/{id}/attach-device-capsule",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "inspect_draft",
     "method": "POST",
     "path": "/sequences/inspect-template",
     "tags": [
       "sequences"
+    ]
+  },
+  {
+    "operationId": "inspect_federation",
+    "method": "POST",
+    "path": "/continuity/federation/inspect",
+    "tags": [
+      "continuity"
     ]
   },
   {
@@ -1018,6 +1530,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_attention_tasks",
+    "method": "GET",
+    "path": "/continuity/attention",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "list_audit_log",
     "method": "GET",
     "path": "/instances/{id}/audit",
@@ -1039,6 +1559,14 @@ export const ORCH8_ROUTES = [
     "path": "/budgets",
     "tags": [
       "budgets"
+    ]
+  },
+  {
+    "operationId": "list_calls",
+    "method": "GET",
+    "path": "/federation/calls",
+    "tags": [
+      "federation"
     ]
   },
   {
@@ -1162,6 +1690,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_handoffs",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/handoffs",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "list_instance_artifacts",
     "method": "GET",
     "path": "/instances/{id}/artifacts",
@@ -1175,6 +1711,14 @@ export const ORCH8_ROUTES = [
     "path": "/instances/{id}/effects",
     "tags": [
       "continuity"
+    ]
+  },
+  {
+    "operationId": "list_instance_events",
+    "method": "GET",
+    "path": "/instances/{id}/events",
+    "tags": [
+      "instances"
     ]
   },
   {
@@ -1210,6 +1754,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_live_migrations",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/migrations",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "list_locations",
     "method": "GET",
     "path": "/continuity/executions/{id}/locations",
@@ -1231,6 +1783,22 @@ export const ORCH8_ROUTES = [
     "path": "/webhooks/outbox",
     "tags": [
       "webhooks"
+    ]
+  },
+  {
+    "operationId": "list_parked_webhooks_for_delivery",
+    "method": "GET",
+    "path": "/webhooks/outbox/for-delivery/{id}",
+    "tags": [
+      "webhooks"
+    ]
+  },
+  {
+    "operationId": "list_peers",
+    "method": "GET",
+    "path": "/federation/peers",
+    "tags": [
+      "federation"
     ]
   },
   {
@@ -1266,11 +1834,35 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_rate_budgets",
+    "method": "GET",
+    "path": "/rate-budgets",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
     "operationId": "list_releases",
     "method": "GET",
     "path": "/releases",
     "tags": [
       "releases"
+    ]
+  },
+  {
+    "operationId": "list_reproductions",
+    "method": "GET",
+    "path": "/instances/dlq/groups/{fingerprint}/reproductions",
+    "tags": [
+      "instances"
+    ]
+  },
+  {
+    "operationId": "list_residency_evaluations",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/residency-evaluations",
+    "tags": [
+      "continuity"
     ]
   },
   {
@@ -1282,19 +1874,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
-    "operationId": "list_rules",
+    "operationId": "list_review",
     "method": "GET",
-    "path": "/alerts/rules",
+    "path": "/continuity/effects/review",
     "tags": [
-      "alerts"
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "list_routing_rules",
+    "method": "GET",
+    "path": "/routing-rules",
+    "tags": [
+      "routing"
     ]
   },
   {
     "operationId": "list_rules",
     "method": "GET",
-    "path": "/routing-rules",
+    "path": "/alerts/rules",
     "tags": [
-      "routing"
+      "alerts"
     ]
   },
   {
@@ -1322,9 +1922,25 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_sequences_array",
+    "method": "GET",
+    "path": "/sequences.json",
+    "tags": [
+      "sequences"
+    ]
+  },
+  {
     "operationId": "list_session_instances",
     "method": "GET",
     "path": "/sessions/{id}/instances",
+    "tags": [
+      "crate::sessions"
+    ]
+  },
+  {
+    "operationId": "list_sessions",
+    "method": "GET",
+    "path": "/sessions",
     "tags": [
       "crate::sessions"
     ]
@@ -1386,6 +2002,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "list_version_rollouts",
+    "method": "GET",
+    "path": "/workers/version-rollouts",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
     "operationId": "list_what_if_runs",
     "method": "GET",
     "path": "/continuity/executions/{id}/what-if",
@@ -1410,6 +2034,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "lookup_event",
+    "method": "POST",
+    "path": "/events/lookup",
+    "tags": [
+      "events"
+    ]
+  },
+  {
     "operationId": "migrate_instance",
     "method": "POST",
     "path": "/sequences/migrate-instance",
@@ -1431,6 +2063,14 @@ export const ORCH8_ROUTES = [
     "path": "/cron/{id}/next-fires",
     "tags": [
       "cron"
+    ]
+  },
+  {
+    "operationId": "parked_webhook_inventory_page",
+    "method": "GET",
+    "path": "/webhooks/outbox/inventory/page",
+    "tags": [
+      "webhooks"
     ]
   },
   {
@@ -1490,11 +2130,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "preview",
+    "method": "GET",
+    "path": "/migrations/uploads/v1/{digest}/preview",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
     "operationId": "preview_compensation",
     "method": "POST",
     "path": "/continuity/executions/{id}/compensations/preview",
     "tags": [
       "continuity"
+    ]
+  },
+  {
+    "operationId": "preview_release_gates",
+    "method": "GET",
+    "path": "/releases/{id}/gate-preview",
+    "tags": [
+      "releases"
     ]
   },
   {
@@ -1562,11 +2218,99 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "put_budget",
+    "method": "PUT",
+    "path": "/rate-budgets/{key}",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
+    "operationId": "put_policies",
+    "method": "PUT",
+    "path": "/placement/policies",
+    "tags": [
+      "placement"
+    ]
+  },
+  {
+    "operationId": "put_sub_tenant_limits",
+    "method": "PUT",
+    "path": "/sub-tenants/{sub}/limits",
+    "tags": [
+      "sub-tenants"
+    ]
+  },
+  {
+    "operationId": "read_federation_acceptance",
+    "method": "GET",
+    "path": "/continuity/federation/acceptances/{id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "read_federation_signature",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/federation-signatures/{request_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "read_residency_evaluation",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/residency-evaluations/{evaluation_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "read_staged_migration_import_receipt",
+    "method": "GET",
+    "path": "/migrations/uploads/v1/{digest}/receipt",
+    "tags": [
+      "migrations"
+    ]
+  },
+  {
+    "operationId": "read_worker_identity",
+    "method": "POST",
+    "path": "/workers/identity",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
+    "operationId": "read_worker_task_definition",
+    "method": "GET",
+    "path": "/workers/tasks/{id}/definition",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
+    "operationId": "read_worker_task_input",
+    "method": "GET",
+    "path": "/workers/tasks/{id}/input",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
     "operationId": "readiness",
     "method": "GET",
     "path": "/health/ready",
     "tags": [
       "health"
+    ]
+  },
+  {
+    "operationId": "recipes",
+    "method": "GET",
+    "path": "/placement/recipes",
+    "tags": [
+      "placement"
     ]
   },
   {
@@ -1578,6 +2322,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "reconcile_completion",
+    "method": "POST",
+    "path": "/workers/tasks/{id}/reconcile-completion",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
     "operationId": "reconcile_execution_budget",
     "method": "POST",
     "path": "/continuity/executions/{id}/budget-reservations/{reservation_id}/reconcile",
@@ -1586,9 +2338,25 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "record_federation_signature",
+    "method": "PUT",
+    "path": "/continuity/executions/{id}/federation-signatures/{request_id}",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "record_provenance_boundary",
     "method": "POST",
     "path": "/continuity/executions/{id}/provenance",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
+    "operationId": "record_residency_evaluation",
+    "method": "PUT",
+    "path": "/continuity/executions/{id}/residency-evaluations/{evaluation_id}",
     "tags": [
       "continuity"
     ]
@@ -1634,6 +2402,30 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "release_executor_readiness",
+    "method": "GET",
+    "path": "/releases/{id}/executor-readiness",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "release_task",
+    "method": "POST",
+    "path": "/workers/tasks/{id}/release",
+    "tags": [
+      "workers"
+    ]
+  },
+  {
+    "operationId": "remove_reviewed_trigger",
+    "method": "DELETE",
+    "path": "/triggers/{slug}/reviewed",
+    "tags": [
+      "triggers"
+    ]
+  },
+  {
     "operationId": "render_badge",
     "method": "POST",
     "path": "/continuity/conformance/badge",
@@ -1661,6 +2453,22 @@ export const ORCH8_ROUTES = [
     "operationId": "reset_breaker",
     "method": "POST",
     "path": "/tenants/{tenant_id}/circuit-breakers/{handler}/reset",
+    "tags": [
+      "crate::circuit_breakers"
+    ]
+  },
+  {
+    "operationId": "reset_reviewed_breaker",
+    "method": "POST",
+    "path": "/tenants/{tenant_id}/circuit-breakers/{handler}/reset-reviewed",
+    "tags": [
+      "crate::circuit_breakers"
+    ]
+  },
+  {
+    "operationId": "reset_reviewed_breaker_by_handler",
+    "method": "POST",
+    "path": "/tenants/{tenant_id}/circuit-breaker-lookup",
     "tags": [
       "crate::circuit_breakers"
     ]
@@ -1706,6 +2514,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "resume_sub_tenant",
+    "method": "POST",
+    "path": "/sub-tenants/{sub}/resume",
+    "tags": [
+      "sub-tenants"
+    ]
+  },
+  {
     "operationId": "retarget_trigger",
     "method": "PATCH",
     "path": "/triggers/{slug}/target",
@@ -1738,6 +2554,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "review_exact_provenance_boundary",
+    "method": "GET",
+    "path": "/continuity/executions/{id}/provenance/boundary",
+    "tags": [
+      "continuity"
+    ]
+  },
+  {
     "operationId": "revoke_handoff",
     "method": "POST",
     "path": "/continuity/handoffs/{id}/revoke",
@@ -1754,6 +2578,14 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "revoke_tenant_api_key",
+    "method": "DELETE",
+    "path": "/api-keys/{id}/scoped",
+    "tags": [
+      "api_keys"
+    ]
+  },
+  {
     "operationId": "rollback_live_migration",
     "method": "POST",
     "path": "/continuity/migrations/{id}/rollback",
@@ -1767,6 +2599,14 @@ export const ORCH8_ROUTES = [
     "path": "/releases/{id}/rollback",
     "tags": [
       "releases"
+    ]
+  },
+  {
+    "operationId": "run",
+    "method": "POST",
+    "path": "/sequences/test-draft",
+    "tags": [
+      "sequences"
     ]
   },
   {
@@ -1810,11 +2650,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "set_guarded_dispatch",
+    "method": "PUT",
+    "path": "/queues/dispatch",
+    "tags": [
+      "routing"
+    ]
+  },
+  {
     "operationId": "set_prompt_label",
     "method": "PUT",
     "path": "/prompts/{name}/labels/{label}",
     "tags": [
       "prompts"
+    ]
+  },
+  {
+    "operationId": "set_release_target",
+    "method": "PUT",
+    "path": "/releases/{id}/target",
+    "tags": [
+      "releases"
     ]
   },
   {
@@ -1834,11 +2690,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "signing_key",
+    "method": "GET",
+    "path": "/receipts/signing-key",
+    "tags": [
+      "receipts"
+    ]
+  },
+  {
     "operationId": "slack_interaction",
     "method": "POST",
     "path": "/approvals/slack/interactions",
     "tags": [
       "approvals"
+    ]
+  },
+  {
+    "operationId": "stage_version_pin",
+    "method": "POST",
+    "path": "/workers/version-rollouts",
+    "tags": [
+      "workers"
     ]
   },
   {
@@ -1866,11 +2738,35 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "suspend_sub_tenant",
+    "method": "POST",
+    "path": "/sub-tenants/{sub}/suspend",
+    "tags": [
+      "sub-tenants"
+    ]
+  },
+  {
     "operationId": "task_stats",
     "method": "GET",
     "path": "/workers/tasks/stats",
     "tags": [
       "workers"
+    ]
+  },
+  {
+    "operationId": "transition_with_executor_readiness",
+    "method": "POST",
+    "path": "/releases/{id}/executor-readiness",
+    "tags": [
+      "releases"
+    ]
+  },
+  {
+    "operationId": "unpublish_sequence",
+    "method": "POST",
+    "path": "/sequences/{name}/unpublish",
+    "tags": [
+      "sequences"
     ]
   },
   {
@@ -1898,11 +2794,27 @@ export const ORCH8_ROUTES = [
     ]
   },
   {
+    "operationId": "update_peer",
+    "method": "PUT",
+    "path": "/federation/peers/{peer_id}",
+    "tags": [
+      "federation"
+    ]
+  },
+  {
     "operationId": "update_resource",
     "method": "PUT",
     "path": "/pools/{pool_id}/resources/{resource_id}",
     "tags": [
       "pools"
+    ]
+  },
+  {
+    "operationId": "update_reviewed_cron",
+    "method": "PUT",
+    "path": "/cron/{id}/reviewed",
+    "tags": [
+      "cron"
     ]
   },
   {
@@ -1935,6 +2847,22 @@ export const ORCH8_ROUTES = [
     "path": "/instances/{id}/state",
     "tags": [
       "instances"
+    ]
+  },
+  {
+    "operationId": "update_trigger_settings",
+    "method": "PATCH",
+    "path": "/triggers/{slug}/settings",
+    "tags": [
+      "triggers"
+    ]
+  },
+  {
+    "operationId": "upload_module",
+    "method": "PUT",
+    "path": "/plugins/modules/{digest}",
+    "tags": [
+      "plugins"
     ]
   },
   {

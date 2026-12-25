@@ -170,11 +170,11 @@ describe("Orch8Client", () => {
 
     it("preserves pagination metadata and normalizes legacy arrays", async () => {
       mockFetch
-        .mockResolvedValueOnce(jsonResponse({ items: [{ id: "a" }], next_cursor: "next", total: 2 }))
+        .mockResolvedValueOnce(jsonResponse({ items: [{ id: "a" }], next_cursor: "next", has_more: true, total: 2 }))
         .mockResolvedValueOnce(jsonResponse([{ id: "b" }]));
 
       await expect(client.requestPage<{ id: string }>("/instances", { limit: "1" })).resolves.toEqual({
-        items: [{ id: "a" }], next_cursor: "next", total: 2,
+        items: [{ id: "a" }], next_cursor: "next", has_more: true, total: 2,
       });
       await expect(client.requestPage<{ id: string }>("/instances")).resolves.toEqual({
         items: [{ id: "b" }], next_cursor: null,
@@ -511,7 +511,7 @@ describe("Orch8Client", () => {
       const response = { updated: 3 };
       mockFetch.mockResolvedValueOnce(jsonResponse(response));
 
-      const result = await client.bulkUpdateState({ ids: ["i1", "i2", "i3"], state: "paused" });
+      const result = await client.bulkUpdateState({ filter: { states: ["running"] }, state: "paused" });
 
       const [url, init] = mockFetch.mock.calls[0];
       expect(url).toBe("http://localhost:8080/instances/bulk/state");
@@ -519,16 +519,23 @@ describe("Orch8Client", () => {
       expect(result).toEqual(response);
     });
 
+    it("rejects unsafe reschedule filters before sending a mutation", async () => {
+      for (const filter of [{ state: "scheduled" }, { states: ["scheduled", "failed"] }]) {
+        await expect(client.bulkReschedule({ filter, offset_secs: 60 } as never)).rejects.toThrow(TypeError);
+      }
+    });
+
     it("bulkReschedule PATCHes /instances/bulk/reschedule", async () => {
-      const response = { rescheduled: 2 };
+      const response = { count: 2 };
       mockFetch.mockResolvedValueOnce(jsonResponse(response));
 
-      const result = await client.bulkReschedule({ ids: ["i1", "i2"] });
+      const result = await client.bulkReschedule({ filter: { states: ["scheduled"] }, offset_secs: 60 });
 
       const [url, init] = mockFetch.mock.calls[0];
       expect(url).toBe("http://localhost:8080/instances/bulk/reschedule");
       expect(init.method).toBe("PATCH");
-      expect(result).toEqual(response);
+      expect(result).toEqual({ updated: 2 });
+      expect(JSON.parse(init.body)).toEqual({ filter: { states: ["scheduled"] }, offset_secs: 60 });
     });
 
     it("listDLQ GETs /instances/dlq", async () => {
@@ -1125,7 +1132,7 @@ describe("Orch8Client", () => {
 
     it("listWorkerTasks GETs /workers/tasks without filter", async () => {
       const tasks = [{ id: "task-1", handler_name: "my-handler" }];
-      mockFetch.mockResolvedValueOnce(jsonResponse(tasks));
+      mockFetch.mockResolvedValueOnce(jsonResponse({ items: tasks, has_more: true }));
 
       const result = await client.listWorkerTasks();
 

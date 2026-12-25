@@ -50,6 +50,7 @@ export interface ResponseEvent extends RequestEvent {
 export interface Page<T> {
   items: T[];
   next_cursor: string | null;
+  has_more?: boolean;
   total?: number;
 }
 
@@ -391,6 +392,24 @@ export interface FireTriggerResponse {
   instance_id: string;
   trigger: string;
   sequence_name: string;
+}
+
+export interface BulkFilter {
+  tenant_id?: string;
+  namespace?: string;
+  sequence_id?: string;
+  states?: string[];
+  metadata?: Record<string, string>;
+}
+
+export interface BulkUpdateStateBody {
+  filter: BulkFilter;
+  state: string;
+}
+
+export interface BulkRescheduleBody {
+  filter: BulkFilter & { states?: ("scheduled" | "running" | "paused" | "waiting")[] };
+  offset_secs: number;
 }
 
 export interface BulkResponse {

@@ -337,7 +337,26 @@ export class FakeOrch8Server {
       r("POST", "/workers/tasks/{id}/complete", (m, b) => this.complete(decodeURIComponent(m[1]), b)),
       r("POST", "/workers/tasks/{id}/fail", (m, b) => this.fail(decodeURIComponent(m[1]), b)),
       r("POST", "/workers/tasks/{id}/heartbeat", (m, b) => this.heartbeat(decodeURIComponent(m[1]), b)),
-      r("GET", "/workers/tasks", () => json([...this.tasks.values()].map(publicTask))),
+      r("GET", "/workers/tasks", (_match, _body, { searchParams: query }) => {
+        const offset = Number(query.get("offset") ?? 0);
+        const requested = Number(query.get("limit") ?? 50);
+        if (![requested, offset].every(n => Number.isSafeInteger(n) && n >= 0)) {
+          return error(400, "invalid pagination");
+        }
+        const limit = Math.max(1, Math.min(1000, requested));
+        const states = query.get("state")?.split(",");
+        const tasks = [...this.tasks.values()].reverse().filter((task) =>
+          (!states || states.includes(task.state)) &&
+          (!query.has("worker_id") || task.worker_id === query.get("worker_id")) &&
+          (!query.has("queue_name") || task.queue_name === query.get("queue_name")) &&
+          (query.get("default_queue") !== "true" || task.queue_name == null) &&
+          (!query.has("handler_name") || task.handler_name === query.get("handler_name"))
+        );
+        return json({
+          items: tasks.slice(offset, offset + limit).map(publicTask),
+          has_more: tasks.length > offset + limit,
+        });
+      }),
       r("POST", "/instances", (_m, b) => this.createInstance(b)),
       r("GET", "/instances", () => json([...this.instances.values()])),
       r("GET", "/instances/{id}", (m) => this.withInstance(m[1], (i) => json(i))),

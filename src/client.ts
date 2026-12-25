@@ -25,6 +25,8 @@ import type {
   AuditEntry,
   FireTriggerResponse,
   BulkResponse,
+  BulkRescheduleBody,
+  BulkUpdateStateBody,
   BatchCreateResponse,
   HealthResponse,
   ResourcePool,
@@ -240,8 +242,13 @@ export class Orch8Client {
       : "";
     const result = await this.request<T[] | Partial<Page<T>>>("GET", `${path}${suffix}`);
     if (Array.isArray(result)) return { items: result, next_cursor: null };
+    if (!Array.isArray(result?.items) ||
+        (result.has_more !== undefined && typeof result.has_more !== "boolean")) {
+      throw new TypeError("Invalid list page");
+    }
     return {
-      items: result.items ?? [],
+      items: result.items,
+      ...(result.has_more === undefined ? {} : { has_more: result.has_more }),
       next_cursor: result.next_cursor ?? null,
       ...(result.total === undefined ? {} : { total: result.total }),
     };
@@ -556,12 +563,29 @@ export class Orch8Client {
     }
   }
 
-  bulkUpdateState(body: Record<string, unknown>): Promise<BulkResponse> {
-    return this.patch<BulkResponse>("/instances/bulk/state", body);
+  private async bulkMutation(path: string, body: BulkUpdateStateBody | BulkRescheduleBody): Promise<BulkResponse> {
+    const keys = ["tenant_id", "namespace", "sequence_id", "metadata", "states"];
+    if ("dry_run" in body || !body.filter || Object.keys(body.filter).some(key => !keys.includes(key))) {
+      throw new TypeError("Invalid bulk filter or unsupported dry_run");
+    }
+    const result = await this.patch<{ count?: number; updated?: number }>(path, body);
+    const updated = result.count ?? result.updated;
+    if (updated === undefined || !Number.isSafeInteger(updated) || updated < 0) {
+      throw new TypeError("Invalid bulk mutation count");
+    }
+    return { updated };
   }
 
-  bulkReschedule(body: Record<string, unknown>): Promise<BulkResponse> {
-    return this.patch<BulkResponse>("/instances/bulk/reschedule", body);
+  bulkUpdateState(body: BulkUpdateStateBody): Promise<BulkResponse> {
+    return this.bulkMutation("/instances/bulk/state", body);
+  }
+
+  async bulkReschedule(body: BulkRescheduleBody): Promise<BulkResponse> {
+    if (!Number.isSafeInteger(body.offset_secs) ||
+        body.filter?.states?.some(state => ["completed", "failed", "cancelled"].includes(state))) {
+      throw new TypeError("Rescheduling requires integer offset_secs and nonterminal states");
+    }
+    return this.bulkMutation("/instances/bulk/reschedule", body);
   }
 
   listDLQ(filter?: Record<string, string>): Promise<TaskInstance[]> {
@@ -825,9 +849,8 @@ export class Orch8Client {
     };
   }
 
-  listWorkerTasks(filter?: Record<string, string>): Promise<WorkerTask[]> {
-    const params = filter ? `?${new URLSearchParams(filter)}` : "";
-    return this.get<WorkerTask[]>(`/workers/tasks${params}`);
+  async listWorkerTasks(filter?: Record<string, string>): Promise<WorkerTask[]> {
+    return (await this.requestPage<WorkerTask>("/workers/tasks", filter)).items;
   }
 
   getWorkerTaskStats(): Promise<Record<string, unknown>> {

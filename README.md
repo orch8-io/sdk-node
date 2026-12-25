@@ -727,3 +727,9 @@ npm run typecheck
 npm run check:browser        # browser bundle has no node: imports; lease worker source is fresh
 npm run generate:lease-worker # after editing src/browser/engine.ts
 ```
+
+## Worker task listings
+
+Use `await client.requestPage<WorkerTask>("/workers/tasks", { limit: "50" })` to inspect tasks without claiming them.
+On engine 0.8.1, advance `offset` by the number of returned tasks while
+`has_more` is true. Older engines return arrays without a continuation flag.
